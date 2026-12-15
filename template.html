@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DriveTrace | Telemetry replay</title>
+<style>body{font:16px system-ui;background:#101821;color:#eef4f7;max-width:780px;margin:30px auto;padding:0 16px}h1{font-size:2.5rem;margin-bottom:4px}section{background:#1a2733;padding:16px;border-radius:12px;margin:16px 0}button,select{font:inherit;padding:8px}input{width:100%;margin:14px 0}svg{width:100%;height:auto}small{color:#c4d4e2}#notice{color:#ffd486}#metrics{font:600 18px system-ui}</style>
+<h1>DriveTrace</h1><small>OFFLINE TELEMETRY REPLAY · SYNTHETIC DATA</small>
+<section><label for="log">Drive log</label> <select id="log"></select> <button id="play">Play</button>
+<label for="seek" style="display:block;margin-top:12px">Timeline</label><input id="seek" type="range" min="0" step="1"><div id="metrics"></div></section>
+<section><div>Coolant temperature (°C)</div><svg viewBox="0 0 600 150" role="img" aria-label="Coolant temperature chart"><line id="threshold" x1="10" x2="590" stroke="#ffb866" stroke-dasharray="6 5"/><polyline id="curve" fill="none" stroke="#76d4fd" stroke-width="4"/><circle id="marker" r="6" fill="white"/></svg><small>Dashed line: 110 °C demonstration threshold</small><p id="notice" aria-live="polite"></p></section>
+<small>Illustrative rule only. No connection to a vehicle and no diagnostic claims.</small>
+<script type="application/json" id="data">LOG_PAYLOAD</script>
+<script>
+const by=id=>document.getElementById(id);
+const logs=JSON.parse(by('data').textContent), picker=by('log'), seek=by('seek'), play=by('play');
+let i=0, timer=null;
+logs.forEach((l,index)=>picker.add(new Option(l.name,index)));
+const Y=c=>135-(c-75)*2;
+by('threshold').setAttribute('y1',Y(110));by('threshold').setAttribute('y2',Y(110));
+const chosen=()=>logs[Number(picker.value)];
+function stop(){clearTimeout(timer);timer=null;play.textContent='Play'}
+function draw(){
+ const {data,alerts}=chosen(), p=data[i], span=data.at(-1).timestamp-data[0].timestamp||1;
+ const X=t=>10+580*(t-data[0].timestamp)/span;
+ seek.max=data.length-1;seek.value=i;
+ by('metrics').textContent=`t=${p.timestamp}s · ${p.speed} km/h · ${p.rpm} rpm · ${p.coolant} °C`;
+ by('curve').setAttribute('points',data.map(v=>X(v.timestamp)+','+Y(v.coolant)).join(' '));
+ by('marker').setAttribute('cx',X(p.timestamp));by('marker').setAttribute('cy',Y(p.coolant));
+ const message=alerts.filter(a=>a.timestamp<=p.timestamp).map(a=>`t=${a.timestamp}s: ${a.reason}`).join(' ')||'No alert at this point in the replay.';
+ if(by('notice').textContent!==message)by('notice').textContent=message;
+}
+function tick(){
+ const data=chosen().data;
+ if(i>=data.length-1){stop();return}
+ timer=setTimeout(()=>{i++;draw();tick()},Math.min(2000,1000*(data[i+1].timestamp-data[i].timestamp)));
+}
+picker.onchange=()=>{stop();i=0;draw()};
+seek.oninput=()=>{stop();i=Number(seek.value);draw()};
+play.onclick=()=>{if(timer!==null){stop();return}if(i===chosen().data.length-1)i=0;draw();play.textContent='Pause';tick()};
+draw();
+</script></html>
