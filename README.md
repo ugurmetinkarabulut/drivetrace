@@ -1,82 +1,91 @@
 # DriveTrace – Telemetry Lab
 
-**v2.2.0 | Offline automotive telemetry analysis research**
+**v2.3.0 | Offline, explainable vehicle telemetry research**
 
-DriveTrace takes a recorded stream of four vehicle signals, replays it in a local browser, and compares transparent anomaly rules with a genuinely trained, compact **Isolation Forest**. The built-in driving logs and all model training and evaluation are synthetic. This is **not** a vehicle diagnostic, roadworthiness, driver-monitoring, or safety-warning system. It has no vehicle, OBD-II, CAN or ECU connection.
+Replay recorded speed, RPM and coolant signals; inspect each experimental rule or ML observation, compare thresholds, and export its numerical evidence. Built-in logs, training data and all benchmark recordings are fictional synthetic data. DriveTrace is **not** a vehicle diagnostic, roadworthiness, driver-monitoring or safety-warning system. It has no OBD-II, CAN, ECU or live vehicle connection.
 
 ## Try it
 
-Clone or download the repository and open **`index.html`** in a desktop browser. No server, database, API key, installation, or network connection is needed to use the pre-trained browser app. The original `demo.html` and `drivetrace.py` remain intact and available through the V1 replay link.
+Clone or download the repository and open **`index.html`** in a browser. No installation, server, database, API key or network connection is needed for the pre-trained app.
 
-- Replay or scrub eight built-in drive logs. Pause, reset or change speed.
-- View recorded speed, RPM, coolant temperature and learned anomaly score; event markers seek to the triggering reading.
-- Import your own CSV (four comma-separated numeric columns, up to 20,000 readings and 4 MB). It is labelled **unverified** and stays in the browser. Explicitly save up to five sessions locally, or remove them. Browser storage support depends on the browser and file-origin policy.
-- Filter rule, data-quality or ML events; show events through the cursor or across the whole trip.
-- Export a real multipage PDF with the session summary, data source, full event log, and limitations.
-- Open the **Model evaluation** view to see measured held-out results and download the metrics JSON.
+- Choose from **19 synthetic logs**, including cold start, high-load driving, variable sampling, repeated frames and subtle anomalies. Play, pause, scrub and change replay speed.
+- Select an experimental **Cautious** (default) or **Sensitive** ML threshold. The underlying trained forest and raw score stay the same; the threshold and episodes change.
+- Click a detected event to see measured values, trigger criterion, duration and evidence. ML events include median-replacement sensitivity probes against a fictional normal reference group. These are feature sensitivity measurements, **not causal explanations of a mechanical failure**.
+- Import your own numeric CSV locally, optionally save up to five sessions on this browser, filter observations and export a multipage PDF containing the event explanations. No upload occurs.
+- The evaluation view shows per-scenario and per-profile stress results, a separate threshold confirmation test and the prior V2.2 regression. Normal false alarms remain visible.
+- The previous 2.2 application is preserved at `index_v22.html` (same source as the last release); V1 remains `demo.html`.
 
-## V2 progression
+## What changed?
 
-| Version | Implemented |
+| Version | Features |
 |---|---|
-| 2.0 | Responsive dark telemetry dashboard, four signal plots, timeline, CSV import, local saved history, actual PDF export |
-| 2.1 | Sustained coolant threshold, rising temperature, abrupt braking, large consecutive RPM changes, implausible sensor ranges and telemetry-gap checks |
-| 2.2 | Normal-only Isolation Forest, separate normal calibration, exported browser inference trees, side-by-side rule/ML evaluation |
+| 2.0 | Telemetry dashboard, CSV import, local saved history, PDF reports |
+| 2.1 | Transparent coolant, thermal rise, braking, RPM, range and timestamp-gap rules |
+| 2.2 | Normal-only Isolation Forest, browser inference, held-out synthetic baseline |
+| 2.3 | Diverse training profiles; causal time-window features; new repeated-frame quality check; time-aware model alerts; measured event evidence; two calibration policies and independent-generator stress tests |
 
-### CSV format
+### Data and limitations
 
-```csv
-timestamp,speed,rpm,coolant
-0,40,1500,90
-1,42,1550,91
-2,41,1530,92
-```
+Input: `timestamp,speed,rpm,coolant` (seconds, km/h, RPM, °C). Timestamp must be strictly increasing and nonnegative. CSV limit: 20,000 readings, 4 MB. Invalid/non-finite data are rejected; finite implausible sensor values are marked as quality observations. Gaps over 2 seconds break derivative and model history; no interpolation. The estimated distance uses only adjacent plausible speed readings.
 
-Timestamp is elapsed seconds (nonnegative and strictly increasing), speed is km/h, RPM is revolutions/minute, and coolant temperature is °C. Empty/non-finite numeric values are rejected. Finite but implausible sensor values are accepted so data-quality issues can be shown. The conservative illustrative bounds are speed 0–300, RPM 0–9000, coolant −40–150 °C. An interval exceeding 2 seconds is marked missing; it is not interpolated, and distance/rate/ML scoring do not bridge it. Distance is approximate trapezoidal integration over valid adjacent readings.
+The legacy rules remain illustrative, not manufacturer-specific service thresholds. A new repeated-frame check flags all three reported readings being exactly identical while speed is reported above 5 km/h for at least eight observed seconds and five readings. It does not infer a physical defect. See [V2.3 model card](reports/MODEL_CARD_V23.md).
 
-The original overheat rule remains once per observed episode of at least five consecutive seconds at or above 110 °C. All rules are illustrative research settings, **not manufacturer specifications**. See [model card](reports/MODEL_CARD.md) for the full definitions.
+## Measured results (synthetic; not field accuracy)
 
-## Measured synthetic evaluation
+Forty Isolation Forest trees were trained on **34,318 context-feature rows from 250 normal synthetic drives** across five development profiles. A separate set of 60 normal calibration drives and 200 labeled development drives selected the contextual model and sensitive threshold. The final stress family uses independently authored interpolated trajectories and new seed groups.
 
-120 normal training trips (14,280 feature rows), 36 different normal calibration trips (4,284 rows), and **180 final trips** (30 normal and 30 per injected anomaly scenario) use disjoint seed ranges. No anomaly labels or final-test data are used to train or calibrate the model. The primary metric is detection **during the actual injected anomaly interval**, not merely any alarm in a trip.
+**First stress test — 504 trips (72 normal; 432 injected episodes)**
 
-| System | Detected during episode (150) | Normal false-alarm trips (30) |
+| Detector | Detected during episode | Normal trips with non-gap alarm |
 |---|---:|---:|
-| Rules + data quality | 120/150 (80.0%) | 0/30 |
-| Learned model alone | 64/150 (42.7%) | 0/30 |
-| Combined | **148/150 (98.7%)** | **0/30** |
+| V2.2 combined | 335/432 (77.5%) | 58/72 |
+| V2.3 rules + quality alone | 314/432 (72.7%) | 0/72 |
+| V2.3 model alone, sensitive | 208/432 (48.1%) | 20/72 |
+| V2.3 combined, sensitive | **419/432 (97.0%)** | **20/72** |
 
-The learned model is useful for a complementary synthetic pattern missed by the rules: 28/30 subtle anomalies. It is weaker than rules for other scenarios, and deliberately excludes implausible readings. On the separate calibration set it emitted an alarm in 2/36 normal trips. Browser scores match Python scikit-learn scores across 21,024 valid test frames (maximum absolute error ~1.11e−16).
+Part of the combined improvement comes from a new repeated-frame quality rule (72/72 repeated-frame episodes detected versus 3/72 by the prior combined system); it is not all attributable to machine learning. The new model alone improved localized recall from 198 to 208 episodes and reduced normal alarms from 58 to 20. ML false alarms remain substantial in high-load and cold-start cases; model warnings are not suitable for operational decisions.
 
-These are results on one fictional generator family with different seeds, not real-road or manufacturer validation. The score is **not a probability**. See [full metrics](reports/benchmark.json) and [model card](reports/MODEL_CARD.md).
+**Fresh confirmation — 336 different trips (48 normal; 288 injected episodes)**
 
-## Reproduce
+| Detector | Detected during episode | Normal trips with non-gap alarm |
+|---|---:|---:|
+| V2.2 combined | 221/288 (76.7%) | 36/48 |
+| V2.3 sensitive | 284/288 (98.6%) | 13/48 |
+| V2.3 cautious (default) | 279/288 (96.9%) | 12/48 |
 
-Runtime uses plain HTML, CSS and JavaScript. Python and scikit-learn are only required to retrain.
+After observing first-test distribution shift, the stricter threshold was selected solely from the already frozen development calibration/selection table (at most 1/60 normal calibration alarms, maximum labeled development recall). Confirmation uses a fresh seed group. This is a labeled threshold-selection ablation, not a new fitted model. Benign time gaps are counted separately as truthful data-quality events, not false anomaly alarms.
+
+Original V2.2 regression: V2.2 combined 148/150 vs V2.3 sensitive 150/150, both 0/30 normal alarm trips. Python and browser scores on the main new stress set agree on **69,675 valid frames** (max absolute error ~2.22e−16).
+
+Metrics: [stress benchmark](reports/stress_benchmark_v23.json), [confirmation](reports/confirmation_v23.json), [candidate selection](reports/selection_v23.json), [policy selection](reports/policy_v23.json). Previous V2.2 results remain in [benchmark.json](reports/benchmark.json).
+
+## Reproduce on CPU
+
+Runtime is plain HTML/CSS/JS; retraining requires Python and scikit-learn.
+
 ```bash
 python -m venv .venv
-# Activate the virtual environment for your platform, then:
+# Activate .venv using the command for your OS.
 python -m pip install -r requirements-train.txt
-python simulate.py
-python build_samples.py
-python train_model.py
-node evaluate_model.js
+
+# V2.3 independent development and stress experiments:
+python simulate_v23.py
+python stress_v23.py --demos
+python build_samples_v23.py
+python train_v23.py
+python prepare_test_v23.py
+node evaluate_v23.js
+python confirm_v23.py
+node evaluate_policy_v23.js
+
 python -m unittest -v
-node --test tests/engine.test.js
+node --test tests/engine.test.js tests/engine_v23.test.js
 ```
 
-The fixed random seeds, simulator, training script, compact model JSON/JS and evaluation script are included. The generated intermediate `reports/test_fixture.json` is ignored; rerun training to regenerate it. No pickle deserialization at inference.
+The large generated intermediate fixtures are ignored in Git; scripts regenerate them. The deployed models contain only tree nodes and reference statistics (no serialized pickle). Original V2.2 reproducibility: `python simulate.py && python build_samples.py && python train_model.py && node evaluate_model.js`.
 
-Optional browser QA (Python Playwright and a local Chromium executable):
-```bash
-python -m pip install playwright
-# Set CHROMIUM_PATH to your Chromium binary (default /usr/bin/chromium)
-python tests/browser_smoke.py
-```
-This exercises the offline file entry point, import, playback, export, storage, model view, mobile viewport, and legacy route without sending data to a server.
+Optional browser QA: install Python Playwright and point `CHROMIUM_PATH` to a local Chromium binary, then `python tests/browser_v23.py` (V2.3) and `python tests/browser_smoke.py` (archived V2.2). Both are tested as offline file entries without HTTP traffic.
 
-Legacy regeneration: `python3 drivetrace.py samples/normal_drive.csv samples/overheat_demo.csv -o demo.html`.
+## Future work
 
-## Next step
-
-Read-only real telemetry collection and validation against vehicle-specific documentation and consented recordings could be future research. No automated vehicle controls are planned for this prototype.
+Any V3.0 live telemetry research must begin with consented read-only recordings and vehicle-specific manufacturer guidance. Do not send ECU commands or control a vehicle. The current project does not establish real-world sensitivity, specificity or safety.

@@ -1,0 +1,36 @@
+{
+  "selection": "Cautious threshold selected by <=1/60 normal dev calibration alarms, max labeled development recall; no stress/confirmation scores used for threshold",
+  "default": "cautious",
+  "sensitive": {
+    "variant": "diverse_context",
+    "quantile": 0.98,
+    "threshold": 0.547098469662243,
+    "calibration": {
+      "trips": 60,
+      "flagged": 5,
+      "localized": 0
+    },
+    "development": {
+      "trips": 200,
+      "flagged": 146,
+      "localized": 134
+    },
+    "trainFrames": 34318
+  },
+  "cautious": {
+    "variant": "diverse_context",
+    "quantile": 0.99,
+    "threshold": 0.5669049773803515,
+    "calibration": {
+      "trips": 60,
+      "flagged": 1,
+      "localized": 0
+    },
+    "development": {
+      "trips": 200,
+      "flagged": 124,
+      "localized": 115
+    },
+    "trainFrames": 34318
+  }
+}

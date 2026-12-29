@@ -1,0 +1,115 @@
+"""Real offline Chromium end-to-end test for V2.3 workspace, evidence and policies."""
+import json, os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=Path(os.environ.get("DRIVETRACE_QA_DIR",ROOT/"qa-output"))/"v23"
+OUT.mkdir(parents=True,exist_ok=True)
+checks=[]
+def check(name,value):
+    assert value,name
+    checks.append(name)
+
+def seek(page,i):
+    page.locator("#seek").evaluate("(el,i)=>{el.value=i;el.dispatchEvent(new Event('input'))}",i)
+
+def run():
+    errors=[];network=[]
+    with sync_playwright() as p:
+        browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH","/usr/bin/chromium"),
+                                  headless=True,args=["--no-sandbox"])
+        context=browser.new_context(viewport={"width":1440,"height":1120},accept_downloads=True)
+        def route(r):
+            if r.request.url.startswith(("http://","https://")):
+                network.append(r.request.url);r.abort()
+            else:r.continue_()
+        context.route("**/*",route)
+        page=context.new_page();page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto((ROOT/"index.html").as_uri());page.wait_for_selector("#chart-score svg")
+        check("V2.3 offline entry loads","v2.3.0" in page.locator(".status").inner_text())
+        check("19 synthetic sample logs",page.locator("#log option").count()==19)
+        check("Cautious research policy defaults",page.locator("#policy").input_value()=="cautious" and "0.5669" in page.locator("#policy-status").inner_text())
+        check("No evidence before observed event","Choose an observation" in page.locator("#inspector").inner_text())
+        check("Default sample is unmistakably synthetic","Synthetic sample" in page.locator("#source").inner_text())
+        seek(page,68)
+        page.select_option("#event-filter","model")
+        learned=page.locator("#events-list .event-row").first
+        learned.click()
+        check("Click learned event opens actual evidence","Learned anomaly" in page.locator("#inspector").inner_text())
+        check("Model score and threshold rendered","Model threshold" in page.locator("#inspector").inner_text())
+        check("Model sensitivity explanation exists",page.locator("#inspector .factor-card").count()>=1)
+        check("Reference medians and anti-causal note visible","Reference median" in page.locator("#inspector").inner_text() and "not causality" in page.locator("#inspector").inner_text())
+        check("Old model score shown with separate scale",page.locator("#baseline-score").inner_text()!="—" and "separate score scale" in page.locator("#baseline-threshold").inner_text())
+        score_before=page.locator("#score").inner_text();idx_before=page.locator("#seek").input_value()
+        page.select_option("#policy","sensitive")
+        check("Sensitive selector changes threshold","0.5471" in page.locator("#policy-status").inner_text())
+        check("Policy switches preserve frame and raw score",page.locator("#seek").input_value()==idx_before and page.locator("#score").inner_text()==score_before)
+        page.select_option("#policy","cautious")
+        page.select_option("#event-filter","all")
+        seek(page,68)
+        page.select_option("#event-filter","model")
+        page.locator("#events-list .event-row").first.click()
+        page.screenshot(path=str(OUT/"DriveTrace_V23_Evidence.png"),full_page=True)
+        check("Desktop layout has no horizontal overflow",page.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+        with page.expect_download() as download:
+            page.locator("#pdf").click()
+        download.value.save_as(str(OUT/"DriveTrace_V23_Explained_Report.pdf"))
+        check("Evidence PDF browser download",(OUT/"DriveTrace_V23_Explained_Report.pdf").read_bytes().startswith(b"%PDF-1.4"))
+        page.select_option("#log","stress_cruise_repeat")
+        page.select_option("#event-filter","quality");page.locator("#all-events").check()
+        check("Repeated telemetry appears as data quality","Repeated frames" in page.locator("#events-list").inner_text())
+        page.locator("#events-list .event-row").first.click()
+        check("Repeated-frame measurements, not diagnosis","Repeated duration" in page.locator("#inspector").inner_text() and "not proof" in page.locator("#inspector").inner_text())
+        page.select_option("#log","stress_variable_sampling_normal")
+        check("Missing interval event visible","Telemetry gap" in page.locator("#events-list").inner_text())
+        page.locator("#events-list .event-row").first.click()
+        check("Gap evidence explains skipped derivative window","No interpolation" in page.locator("#inspector").inner_text())
+        check("Coverage recorded in trip summary","Score coverage" in page.locator("#trip-summary").inner_text())
+        page.select_option("#log","stress_cold_start_normal")
+        page.select_option("#event-filter","all")
+        check("Cold-start sample is clear under cautious model",page.locator("#event-count").inner_text()=="0")
+        page.locator("#reset").click();page.select_option("#rate","10");page.locator("#play").click();page.wait_for_timeout(350)
+        check("Replay advances with nonuniform timestamps",int(page.locator("#seek").input_value())>0);page.locator("#play").click()
+        check("Pause works",page.locator("#play").get_attribute("aria-label")=="Play replay")
+        page.locator("#tab-bench").click()
+        check("504-trip comparison and 97% sensitive recall shown","419 / 432" in page.locator("#eval-overview").inner_text())
+        check("False alarms transparently compared","20/72" in page.locator("#eval-overview").inner_text() and "58/72" in page.locator("#eval-overview").inner_text())
+        check("Fresh cautious test and previous regression displayed","336 fresh trips" in page.locator("#evaluation").inner_text() and "180 trips" in page.locator("#evaluation").inner_text())
+        check("Normal profile detail is visible","Cold start" in page.locator("#profile-body").inner_text())
+        page.screenshot(path=str(OUT/"DriveTrace_V23_Stress.png"),full_page=True)
+        page.locator("#back").click()
+        payload=b"timestamp,speed,rpm,coolant\n0,35,1200,90\n1,33,1300,91\n2,29,1300,92\n3,30,1400,91\n4,30,1450,91"
+        page.locator("#file").set_input_files({"name":"v23_QA.csv","mimeType":"text/csv","buffer":payload})
+        page.wait_for_function("document.querySelector('#source').innerText.includes('Imported CSV')")
+        check("CSV import still local/unverified",page.locator("#source").inner_text()=="Imported CSV (unverified)")
+        page.locator("#save").click();page.reload();page.wait_for_selector("#chart-score svg")
+        opt=page.locator("#log option").filter(has_text="Saved · v23_QA.csv")
+        check("Saved history survives reload",opt.count()==1)
+        page.select_option("#log",opt.get_attribute("value"))
+        check("Saved import restores readings",page.locator("#speed").inner_text()=="35.0")
+        page.locator("#remove").click()
+        check("Saved session removed",page.locator("#log option").filter(has_text="Saved · v23_QA.csv").count()==0)
+        page.locator("#file").set_input_files({"name":"bad.csv","mimeType":"text/csv","buffer":b"timestamp,speed,rpm,coolant\n0,40,NaN,95"})
+        page.wait_for_selector("#error");check("Invalid input rejected","Invalid numeric" in page.locator("#error").inner_text())
+        page.get_by_role("link",name="V2.2 archive").click()
+        check("V2.2 archived app works","v2.2.0" in page.locator(".status").inner_text())
+        page.get_by_role("link",name="V1 replay").click()
+        check("V1 legacy app preserved","OFFLINE TELEMETRY REPLAY" in page.locator("body").inner_text())
+        context.close()
+        mobile=browser.new_context(viewport={"width":390,"height":844},device_scale_factor=2,is_mobile=True,has_touch=True)
+        mobile.route("**/*",route);phone=mobile.new_page();phone.on("pageerror",lambda e:errors.append(str(e)))
+        phone.goto((ROOT/"index.html").as_uri());phone.wait_for_selector("#chart-score svg")
+        phone.select_option("#log","stress_stop_go_subtle");seek(phone,68)
+        phone.select_option("#event-filter","model")
+        phone.locator("#events-list .event-row").first.click()
+        check("390 px mobile explains learned event","Model sensitivity probes" in phone.locator("#inspector").inner_text())
+        check("Mobile no page overflow",phone.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+        phone.screenshot(path=str(OUT/"DriveTrace_V23_Mobile.png"),full_page=True)
+        phone.locator("#tab-bench").click()
+        check("Mobile stress view readable",phone.locator("#confirm-body").is_visible() and phone.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+        mobile.close();browser.close()
+    check("No page JavaScript errors",not errors);check("No HTTP/network requests",not network)
+    (OUT/"browser_v23_checks.json").write_text(json.dumps({"passed":len(checks),"checks":checks,"pageErrors":errors,"externalRequests":network},indent=2)+"\n")
+    print(f"{len(checks)} V2.3 browser assertions passed.")
+if __name__=="__main__":run()

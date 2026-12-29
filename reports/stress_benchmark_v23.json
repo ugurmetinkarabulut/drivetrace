@@ -1,0 +1,1094 @@
+{
+  "version": "2.3.0",
+  "selection": {
+    "variant": "diverse_context",
+    "quantile": 0.98,
+    "threshold": 0.547098469662243,
+    "calibration": {
+      "trips": 60,
+      "flagged": 5,
+      "localized": 0
+    },
+    "development": {
+      "trips": 200,
+      "flagged": 146,
+      "localized": 134
+    },
+    "trainFrames": 34318
+  },
+  "data": "Synthetic stress generator held apart from development, distinct trajectory family and seeds; no physical vehicle validation",
+  "stress": {
+    "trips": 504,
+    "aggregate": {
+      "v22_rules": {
+        "normal": 72,
+        "normalAlarms": 0,
+        "abnormal": 432,
+        "abnormalFlags": 249,
+        "localized": 242,
+        "episodeRecall": 0.5601851851851852,
+        "tripRecall": 0.5763888888888888,
+        "normalFalseAlarmRate": 0
+      },
+      "v22_model": {
+        "normal": 72,
+        "normalAlarms": 58,
+        "abnormal": 432,
+        "abnormalFlags": 350,
+        "localized": 198,
+        "episodeRecall": 0.4583333333333333,
+        "tripRecall": 0.8101851851851852,
+        "normalFalseAlarmRate": 0.8055555555555556
+      },
+      "v22_combined": {
+        "normal": 72,
+        "normalAlarms": 58,
+        "abnormal": 432,
+        "abnormalFlags": 399,
+        "localized": 335,
+        "episodeRecall": 0.7754629629629629,
+        "tripRecall": 0.9236111111111112,
+        "normalFalseAlarmRate": 0.8055555555555556
+      },
+      "v23_rules": {
+        "normal": 72,
+        "normalAlarms": 0,
+        "abnormal": 432,
+        "abnormalFlags": 315,
+        "localized": 314,
+        "episodeRecall": 0.7268518518518519,
+        "tripRecall": 0.7291666666666666,
+        "normalFalseAlarmRate": 0
+      },
+      "v23_model": {
+        "normal": 72,
+        "normalAlarms": 20,
+        "abnormal": 432,
+        "abnormalFlags": 272,
+        "localized": 208,
+        "episodeRecall": 0.48148148148148145,
+        "tripRecall": 0.6296296296296297,
+        "normalFalseAlarmRate": 0.2777777777777778
+      },
+      "v23_combined": {
+        "normal": 72,
+        "normalAlarms": 20,
+        "abnormal": 432,
+        "abnormalFlags": 419,
+        "localized": 419,
+        "episodeRecall": 0.9699074074074074,
+        "tripRecall": 0.9699074074074074,
+        "normalFalseAlarmRate": 0.2777777777777778
+      }
+    },
+    "groups": {
+      "normal": {
+        "v22_rules": {
+          "trips": 72,
+          "flagged": 0,
+          "localized": 0,
+          "offEpisodeEvents": 0,
+          "totalEvents": 0,
+          "medianDelaySeconds": null
+        },
+        "v22_model": {
+          "trips": 72,
+          "flagged": 58,
+          "localized": 0,
+          "offEpisodeEvents": 130,
+          "totalEvents": 130,
+          "medianDelaySeconds": null
+        },
+        "v22_combined": {
+          "trips": 72,
+          "flagged": 58,
+          "localized": 0,
+          "offEpisodeEvents": 130,
+          "totalEvents": 130,
+          "medianDelaySeconds": null
+        },
+        "v23_rules": {
+          "trips": 72,
+          "flagged": 0,
+          "localized": 0,
+          "offEpisodeEvents": 0,
+          "totalEvents": 0,
+          "medianDelaySeconds": null
+        },
+        "v23_model": {
+          "trips": 72,
+          "flagged": 20,
+          "localized": 0,
+          "offEpisodeEvents": 40,
+          "totalEvents": 40,
+          "medianDelaySeconds": null
+        },
+        "v23_combined": {
+          "trips": 72,
+          "flagged": 20,
+          "localized": 0,
+          "offEpisodeEvents": 40,
+          "totalEvents": 40,
+          "medianDelaySeconds": null
+        }
+      },
+      "brake": {
+        "v22_rules": {
+          "trips": 72,
+          "flagged": 71,
+          "localized": 71,
+          "offEpisodeEvents": 0,
+          "totalEvents": 100,
+          "medianDelaySeconds": 0.5132999999999939
+        },
+        "v22_model": {
+          "trips": 72,
+          "flagged": 55,
+          "localized": 37,
+          "offEpisodeEvents": 110,
+          "totalEvents": 147,
+          "medianDelaySeconds": 2.5848000000000013
+        },
+        "v22_combined": {
+          "trips": 72,
+          "flagged": 71,
+          "localized": 71,
+          "offEpisodeEvents": 110,
+          "totalEvents": 247,
+          "medianDelaySeconds": 0.5
+        },
+        "v23_rules": {
+          "trips": 72,
+          "flagged": 71,
+          "localized": 71,
+          "offEpisodeEvents": 0,
+          "totalEvents": 100,
+          "medianDelaySeconds": 0.5132999999999939
+        },
+        "v23_model": {
+          "trips": 72,
+          "flagged": 25,
+          "localized": 11,
+          "offEpisodeEvents": 54,
+          "totalEvents": 65,
+          "medianDelaySeconds": 2.6068
+        },
+        "v23_combined": {
+          "trips": 72,
+          "flagged": 71,
+          "localized": 71,
+          "offEpisodeEvents": 54,
+          "totalEvents": 165,
+          "medianDelaySeconds": 0.5132999999999939
+        }
+      },
+      "rpm": {
+        "v22_rules": {
+          "trips": 72,
+          "flagged": 43,
+          "localized": 42,
+          "offEpisodeEvents": 3,
+          "totalEvents": 48,
+          "medianDelaySeconds": 3.9799500000000023
+        },
+        "v22_model": {
+          "trips": 72,
+          "flagged": 63,
+          "localized": 41,
+          "offEpisodeEvents": 124,
+          "totalEvents": 173,
+          "medianDelaySeconds": 2.6798
+        },
+        "v22_combined": {
+          "trips": 72,
+          "flagged": 66,
+          "localized": 57,
+          "offEpisodeEvents": 127,
+          "totalEvents": 221,
+          "medianDelaySeconds": 3.309899999999999
+        },
+        "v23_rules": {
+          "trips": 72,
+          "flagged": 43,
+          "localized": 42,
+          "offEpisodeEvents": 3,
+          "totalEvents": 48,
+          "medianDelaySeconds": 3.9799500000000023
+        },
+        "v23_model": {
+          "trips": 72,
+          "flagged": 54,
+          "localized": 54,
+          "offEpisodeEvents": 55,
+          "totalEvents": 116,
+          "medianDelaySeconds": 3.481199999999994
+        },
+        "v23_combined": {
+          "trips": 72,
+          "flagged": 60,
+          "localized": 60,
+          "offEpisodeEvents": 58,
+          "totalEvents": 164,
+          "medianDelaySeconds": 2.6569999999999965
+        }
+      },
+      "thermal": {
+        "v22_rules": {
+          "trips": 72,
+          "flagged": 52,
+          "localized": 52,
+          "offEpisodeEvents": 0,
+          "totalEvents": 65,
+          "medianDelaySeconds": 16.342100000000006
+        },
+        "v22_model": {
+          "trips": 72,
+          "flagged": 64,
+          "localized": 54,
+          "offEpisodeEvents": 120,
+          "totalEvents": 198,
+          "medianDelaySeconds": 6.840950000000003
+        },
+        "v22_combined": {
+          "trips": 72,
+          "flagged": 72,
+          "localized": 69,
+          "offEpisodeEvents": 120,
+          "totalEvents": 263,
+          "medianDelaySeconds": 6.931900000000006
+        },
+        "v23_rules": {
+          "trips": 72,
+          "flagged": 52,
+          "localized": 52,
+          "offEpisodeEvents": 0,
+          "totalEvents": 65,
+          "medianDelaySeconds": 16.342100000000006
+        },
+        "v23_model": {
+          "trips": 72,
+          "flagged": 72,
+          "localized": 71,
+          "offEpisodeEvents": 46,
+          "totalEvents": 160,
+          "medianDelaySeconds": 3.6092000000000013
+        },
+        "v23_combined": {
+          "trips": 72,
+          "flagged": 72,
+          "localized": 72,
+          "offEpisodeEvents": 46,
+          "totalEvents": 225,
+          "medianDelaySeconds": 3.6587500000000013
+        }
+      },
+      "subtle": {
+        "v22_rules": {
+          "trips": 72,
+          "flagged": 5,
+          "localized": 5,
+          "offEpisodeEvents": 0,
+          "totalEvents": 5,
+          "medianDelaySeconds": 7.079900000000002
+        },
+        "v22_model": {
+          "trips": 72,
+          "flagged": 70,
+          "localized": 63,
+          "offEpisodeEvents": 116,
+          "totalEvents": 240,
+          "medianDelaySeconds": 8.149999999999999
+        },
+        "v22_combined": {
+          "trips": 72,
+          "flagged": 70,
+          "localized": 63,
+          "offEpisodeEvents": 116,
+          "totalEvents": 245,
+          "medianDelaySeconds": 7.965299999999999
+        },
+        "v23_rules": {
+          "trips": 72,
+          "flagged": 5,
+          "localized": 5,
+          "offEpisodeEvents": 0,
+          "totalEvents": 5,
+          "medianDelaySeconds": 7.079900000000002
+        },
+        "v23_model": {
+          "trips": 72,
+          "flagged": 72,
+          "localized": 72,
+          "offEpisodeEvents": 52,
+          "totalEvents": 162,
+          "medianDelaySeconds": 2.7426999999999992
+        },
+        "v23_combined": {
+          "trips": 72,
+          "flagged": 72,
+          "localized": 72,
+          "offEpisodeEvents": 52,
+          "totalEvents": 167,
+          "medianDelaySeconds": 2.7426999999999992
+        }
+      },
+      "range": {
+        "v22_rules": {
+          "trips": 72,
+          "flagged": 72,
+          "localized": 72,
+          "offEpisodeEvents": 0,
+          "totalEvents": 72,
+          "medianDelaySeconds": 0
+        },
+        "v22_model": {
+          "trips": 72,
+          "flagged": 53,
+          "localized": 0,
+          "offEpisodeEvents": 139,
+          "totalEvents": 139,
+          "medianDelaySeconds": null
+        },
+        "v22_combined": {
+          "trips": 72,
+          "flagged": 72,
+          "localized": 72,
+          "offEpisodeEvents": 139,
+          "totalEvents": 211,
+          "medianDelaySeconds": 0
+        },
+        "v23_rules": {
+          "trips": 72,
+          "flagged": 72,
+          "localized": 72,
+          "offEpisodeEvents": 0,
+          "totalEvents": 72,
+          "medianDelaySeconds": 0
+        },
+        "v23_model": {
+          "trips": 72,
+          "flagged": 21,
+          "localized": 0,
+          "offEpisodeEvents": 44,
+          "totalEvents": 44,
+          "medianDelaySeconds": null
+        },
+        "v23_combined": {
+          "trips": 72,
+          "flagged": 72,
+          "localized": 72,
+          "offEpisodeEvents": 44,
+          "totalEvents": 116,
+          "medianDelaySeconds": 0
+        }
+      },
+      "repeat": {
+        "v22_rules": {
+          "trips": 72,
+          "flagged": 6,
+          "localized": 0,
+          "offEpisodeEvents": 6,
+          "totalEvents": 6,
+          "medianDelaySeconds": null
+        },
+        "v22_model": {
+          "trips": 72,
+          "flagged": 45,
+          "localized": 3,
+          "offEpisodeEvents": 102,
+          "totalEvents": 105,
+          "medianDelaySeconds": 0
+        },
+        "v22_combined": {
+          "trips": 72,
+          "flagged": 48,
+          "localized": 3,
+          "offEpisodeEvents": 108,
+          "totalEvents": 111,
+          "medianDelaySeconds": 0
+        },
+        "v23_rules": {
+          "trips": 72,
+          "flagged": 72,
+          "localized": 72,
+          "offEpisodeEvents": 6,
+          "totalEvents": 78,
+          "medianDelaySeconds": 8.495350000000002
+        },
+        "v23_model": {
+          "trips": 72,
+          "flagged": 28,
+          "localized": 0,
+          "offEpisodeEvents": 59,
+          "totalEvents": 59,
+          "medianDelaySeconds": null
+        },
+        "v23_combined": {
+          "trips": 72,
+          "flagged": 72,
+          "localized": 72,
+          "offEpisodeEvents": 65,
+          "totalEvents": 137,
+          "medianDelaySeconds": 8.495350000000002
+        }
+      }
+    },
+    "profiles": {
+      "stop_go": {
+        "v22_rules": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 37
+        },
+        "v22_model": {
+          "normalTrips": 12,
+          "normalFlagged": 11,
+          "abnormalTrips": 72,
+          "localized": 39
+        },
+        "v22_combined": {
+          "normalTrips": 12,
+          "normalFlagged": 11,
+          "abnormalTrips": 72,
+          "localized": 58
+        },
+        "v23_rules": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 49
+        },
+        "v23_model": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 33
+        },
+        "v23_combined": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 69
+        }
+      },
+      "cruise": {
+        "v22_rules": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 41
+        },
+        "v22_model": {
+          "normalTrips": 12,
+          "normalFlagged": 8,
+          "abnormalTrips": 72,
+          "localized": 24
+        },
+        "v22_combined": {
+          "normalTrips": 12,
+          "normalFlagged": 8,
+          "abnormalTrips": 72,
+          "localized": 53
+        },
+        "v23_rules": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 53
+        },
+        "v23_model": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 30
+        },
+        "v23_combined": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 68
+        }
+      },
+      "high_load": {
+        "v22_rules": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 48
+        },
+        "v22_model": {
+          "normalTrips": 12,
+          "normalFlagged": 12,
+          "abnormalTrips": 72,
+          "localized": 40
+        },
+        "v22_combined": {
+          "normalTrips": 12,
+          "normalFlagged": 12,
+          "abnormalTrips": 72,
+          "localized": 59
+        },
+        "v23_rules": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 60
+        },
+        "v23_model": {
+          "normalTrips": 12,
+          "normalFlagged": 12,
+          "abnormalTrips": 72,
+          "localized": 39
+        },
+        "v23_combined": {
+          "normalTrips": 12,
+          "normalFlagged": 12,
+          "abnormalTrips": 72,
+          "localized": 72
+        }
+      },
+      "cold_start": {
+        "v22_rules": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 37
+        },
+        "v22_model": {
+          "normalTrips": 12,
+          "normalFlagged": 12,
+          "abnormalTrips": 72,
+          "localized": 38
+        },
+        "v22_combined": {
+          "normalTrips": 12,
+          "normalFlagged": 12,
+          "abnormalTrips": 72,
+          "localized": 56
+        },
+        "v23_rules": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 49
+        },
+        "v23_model": {
+          "normalTrips": 12,
+          "normalFlagged": 8,
+          "abnormalTrips": 72,
+          "localized": 41
+        },
+        "v23_combined": {
+          "normalTrips": 12,
+          "normalFlagged": 8,
+          "abnormalTrips": 72,
+          "localized": 72
+        }
+      },
+      "low_speed": {
+        "v22_rules": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 35
+        },
+        "v22_model": {
+          "normalTrips": 12,
+          "normalFlagged": 12,
+          "abnormalTrips": 72,
+          "localized": 28
+        },
+        "v22_combined": {
+          "normalTrips": 12,
+          "normalFlagged": 12,
+          "abnormalTrips": 72,
+          "localized": 52
+        },
+        "v23_rules": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 47
+        },
+        "v23_model": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 30
+        },
+        "v23_combined": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 67
+        }
+      },
+      "variable_sampling": {
+        "v22_rules": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 44
+        },
+        "v22_model": {
+          "normalTrips": 12,
+          "normalFlagged": 3,
+          "abnormalTrips": 72,
+          "localized": 29
+        },
+        "v22_combined": {
+          "normalTrips": 12,
+          "normalFlagged": 3,
+          "abnormalTrips": 72,
+          "localized": 57
+        },
+        "v23_rules": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 56
+        },
+        "v23_model": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 35
+        },
+        "v23_combined": {
+          "normalTrips": 12,
+          "normalFlagged": 0,
+          "abnormalTrips": 72,
+          "localized": 71
+        }
+      }
+    },
+    "quality": {
+      "normalTrips": 72,
+      "normalTripsWithGap": 12,
+      "v22GapEvents": 31,
+      "v23GapEvents": 31
+    },
+    "parity": {
+      "compared": 69675,
+      "maxAbsoluteError": 2.220446049250313e-16
+    }
+  },
+  "legacy": {
+    "trips": 180,
+    "aggregate": {
+      "v22_rules": {
+        "normal": 30,
+        "normalAlarms": 0,
+        "abnormal": 150,
+        "abnormalFlags": 120,
+        "localized": 120,
+        "episodeRecall": 0.8,
+        "tripRecall": 0.8,
+        "normalFalseAlarmRate": 0
+      },
+      "v22_model": {
+        "normal": 30,
+        "normalAlarms": 0,
+        "abnormal": 150,
+        "abnormalFlags": 70,
+        "localized": 64,
+        "episodeRecall": 0.4266666666666667,
+        "tripRecall": 0.4666666666666667,
+        "normalFalseAlarmRate": 0
+      },
+      "v22_combined": {
+        "normal": 30,
+        "normalAlarms": 0,
+        "abnormal": 150,
+        "abnormalFlags": 149,
+        "localized": 148,
+        "episodeRecall": 0.9866666666666667,
+        "tripRecall": 0.9933333333333333,
+        "normalFalseAlarmRate": 0
+      },
+      "v23_rules": {
+        "normal": 30,
+        "normalAlarms": 0,
+        "abnormal": 150,
+        "abnormalFlags": 120,
+        "localized": 120,
+        "episodeRecall": 0.8,
+        "tripRecall": 0.8,
+        "normalFalseAlarmRate": 0
+      },
+      "v23_model": {
+        "normal": 30,
+        "normalAlarms": 0,
+        "abnormal": 150,
+        "abnormalFlags": 91,
+        "localized": 91,
+        "episodeRecall": 0.6066666666666667,
+        "tripRecall": 0.6066666666666667,
+        "normalFalseAlarmRate": 0
+      },
+      "v23_combined": {
+        "normal": 30,
+        "normalAlarms": 0,
+        "abnormal": 150,
+        "abnormalFlags": 150,
+        "localized": 150,
+        "episodeRecall": 1,
+        "tripRecall": 1,
+        "normalFalseAlarmRate": 0
+      }
+    },
+    "groups": {
+      "normal": {
+        "v22_rules": {
+          "trips": 30,
+          "flagged": 0,
+          "localized": 0,
+          "offEpisodeEvents": 0,
+          "totalEvents": 0,
+          "medianDelaySeconds": null
+        },
+        "v22_model": {
+          "trips": 30,
+          "flagged": 0,
+          "localized": 0,
+          "offEpisodeEvents": 0,
+          "totalEvents": 0,
+          "medianDelaySeconds": null
+        },
+        "v22_combined": {
+          "trips": 30,
+          "flagged": 0,
+          "localized": 0,
+          "offEpisodeEvents": 0,
+          "totalEvents": 0,
+          "medianDelaySeconds": null
+        },
+        "v23_rules": {
+          "trips": 30,
+          "flagged": 0,
+          "localized": 0,
+          "offEpisodeEvents": 0,
+          "totalEvents": 0,
+          "medianDelaySeconds": null
+        },
+        "v23_model": {
+          "trips": 30,
+          "flagged": 0,
+          "localized": 0,
+          "offEpisodeEvents": 0,
+          "totalEvents": 0,
+          "medianDelaySeconds": null
+        },
+        "v23_combined": {
+          "trips": 30,
+          "flagged": 0,
+          "localized": 0,
+          "offEpisodeEvents": 0,
+          "totalEvents": 0,
+          "medianDelaySeconds": null
+        }
+      },
+      "braking": {
+        "v22_rules": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 34,
+          "medianDelaySeconds": 0
+        },
+        "v22_model": {
+          "trips": 30,
+          "flagged": 2,
+          "localized": 0,
+          "offEpisodeEvents": 2,
+          "totalEvents": 2,
+          "medianDelaySeconds": null
+        },
+        "v22_combined": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 2,
+          "totalEvents": 36,
+          "medianDelaySeconds": 0
+        },
+        "v23_rules": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 34,
+          "medianDelaySeconds": 0
+        },
+        "v23_model": {
+          "trips": 30,
+          "flagged": 1,
+          "localized": 1,
+          "offEpisodeEvents": 0,
+          "totalEvents": 1,
+          "medianDelaySeconds": 2
+        },
+        "v23_combined": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 35,
+          "medianDelaySeconds": 0
+        }
+      },
+      "rpm_oscillation": {
+        "v22_rules": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 30,
+          "medianDelaySeconds": 2
+        },
+        "v22_model": {
+          "trips": 30,
+          "flagged": 26,
+          "localized": 26,
+          "offEpisodeEvents": 2,
+          "totalEvents": 32,
+          "medianDelaySeconds": 3.5
+        },
+        "v22_combined": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 2,
+          "totalEvents": 62,
+          "medianDelaySeconds": 2
+        },
+        "v23_rules": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 30,
+          "medianDelaySeconds": 2
+        },
+        "v23_model": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 30,
+          "medianDelaySeconds": 2
+        },
+        "v23_combined": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 60,
+          "medianDelaySeconds": 2
+        }
+      },
+      "thermal": {
+        "v22_rules": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 62,
+          "medianDelaySeconds": 4
+        },
+        "v22_model": {
+          "trips": 30,
+          "flagged": 11,
+          "localized": 10,
+          "offEpisodeEvents": 2,
+          "totalEvents": 14,
+          "medianDelaySeconds": 9
+        },
+        "v22_combined": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 2,
+          "totalEvents": 76,
+          "medianDelaySeconds": 4
+        },
+        "v23_rules": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 62,
+          "medianDelaySeconds": 4
+        },
+        "v23_model": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 39,
+          "medianDelaySeconds": 3
+        },
+        "v23_combined": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 101,
+          "medianDelaySeconds": 3
+        }
+      },
+      "sensor": {
+        "v22_rules": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 30,
+          "medianDelaySeconds": 0
+        },
+        "v22_model": {
+          "trips": 30,
+          "flagged": 2,
+          "localized": 0,
+          "offEpisodeEvents": 2,
+          "totalEvents": 2,
+          "medianDelaySeconds": null
+        },
+        "v22_combined": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 2,
+          "totalEvents": 32,
+          "medianDelaySeconds": 0
+        },
+        "v23_rules": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 30,
+          "medianDelaySeconds": 0
+        },
+        "v23_model": {
+          "trips": 30,
+          "flagged": 0,
+          "localized": 0,
+          "offEpisodeEvents": 0,
+          "totalEvents": 0,
+          "medianDelaySeconds": null
+        },
+        "v23_combined": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 0,
+          "totalEvents": 30,
+          "medianDelaySeconds": 0
+        }
+      },
+      "subtle": {
+        "v22_rules": {
+          "trips": 30,
+          "flagged": 0,
+          "localized": 0,
+          "offEpisodeEvents": 0,
+          "totalEvents": 0,
+          "medianDelaySeconds": null
+        },
+        "v22_model": {
+          "trips": 30,
+          "flagged": 29,
+          "localized": 28,
+          "offEpisodeEvents": 4,
+          "totalEvents": 71,
+          "medianDelaySeconds": 4
+        },
+        "v22_combined": {
+          "trips": 30,
+          "flagged": 29,
+          "localized": 28,
+          "offEpisodeEvents": 4,
+          "totalEvents": 71,
+          "medianDelaySeconds": 4
+        },
+        "v23_rules": {
+          "trips": 30,
+          "flagged": 0,
+          "localized": 0,
+          "offEpisodeEvents": 0,
+          "totalEvents": 0,
+          "medianDelaySeconds": null
+        },
+        "v23_model": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 16,
+          "totalEvents": 78,
+          "medianDelaySeconds": 2
+        },
+        "v23_combined": {
+          "trips": 30,
+          "flagged": 30,
+          "localized": 30,
+          "offEpisodeEvents": 16,
+          "totalEvents": 78,
+          "medianDelaySeconds": 2
+        }
+      }
+    },
+    "profiles": {
+      "v22 generator": {
+        "v22_rules": {
+          "normalTrips": 30,
+          "normalFlagged": 0,
+          "abnormalTrips": 150,
+          "localized": 120
+        },
+        "v22_model": {
+          "normalTrips": 30,
+          "normalFlagged": 0,
+          "abnormalTrips": 150,
+          "localized": 64
+        },
+        "v22_combined": {
+          "normalTrips": 30,
+          "normalFlagged": 0,
+          "abnormalTrips": 150,
+          "localized": 148
+        },
+        "v23_rules": {
+          "normalTrips": 30,
+          "normalFlagged": 0,
+          "abnormalTrips": 150,
+          "localized": 120
+        },
+        "v23_model": {
+          "normalTrips": 30,
+          "normalFlagged": 0,
+          "abnormalTrips": 150,
+          "localized": 91
+        },
+        "v23_combined": {
+          "normalTrips": 30,
+          "normalFlagged": 0,
+          "abnormalTrips": 150,
+          "localized": 150
+        }
+      }
+    },
+    "quality": {
+      "normalTrips": 30,
+      "normalTripsWithGap": 0,
+      "v22GapEvents": 0,
+      "v23GapEvents": 0
+    },
+    "parity": {
+      "compared": 0,
+      "maxAbsoluteError": 0
+    }
+  }
+}

@@ -7,3 +7,7 @@ __pycache__/
 reports/test_fixture.json
 qa-output/
 *.zip
+reports/parity_v23.json
+reports/stress_input_v23.json
+reports/v23_legacy_fixture.json
+reports/confirm_input_v23.json

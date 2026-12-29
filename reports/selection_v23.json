@@ -1,0 +1,220 @@
+{
+  "selectionPolicy": "max development localized detection among candidates with <=6/60 normal calibration alarms; tie lower false alarms, then higher quantile",
+  "trainProfiles": [
+    "city",
+    "highway",
+    "mixed",
+    "grade",
+    "cold"
+  ],
+  "candidates": [
+    {
+      "variant": "diverse_raw",
+      "quantile": 0.95,
+      "threshold": 0.5274840538802794,
+      "calibration": {
+        "trips": 60,
+        "flagged": 5,
+        "localized": 0
+      },
+      "development": {
+        "trips": 200,
+        "flagged": 128,
+        "localized": 113
+      },
+      "trainFrames": 35095
+    },
+    {
+      "variant": "diverse_raw",
+      "quantile": 0.97,
+      "threshold": 0.5438555590125101,
+      "calibration": {
+        "trips": 60,
+        "flagged": 2,
+        "localized": 0
+      },
+      "development": {
+        "trips": 200,
+        "flagged": 100,
+        "localized": 90
+      },
+      "trainFrames": 35095
+    },
+    {
+      "variant": "diverse_raw",
+      "quantile": 0.98,
+      "threshold": 0.5565227375024588,
+      "calibration": {
+        "trips": 60,
+        "flagged": 2,
+        "localized": 0
+      },
+      "development": {
+        "trips": 200,
+        "flagged": 80,
+        "localized": 71
+      },
+      "trainFrames": 35095
+    },
+    {
+      "variant": "diverse_raw",
+      "quantile": 0.99,
+      "threshold": 0.5764014226017402,
+      "calibration": {
+        "trips": 60,
+        "flagged": 1,
+        "localized": 0
+      },
+      "development": {
+        "trips": 200,
+        "flagged": 39,
+        "localized": 36
+      },
+      "trainFrames": 35095
+    },
+    {
+      "variant": "diverse_raw",
+      "quantile": 0.995,
+      "threshold": 0.5899059746181935,
+      "calibration": {
+        "trips": 60,
+        "flagged": 0,
+        "localized": 0
+      },
+      "development": {
+        "trips": 200,
+        "flagged": 21,
+        "localized": 20
+      },
+      "trainFrames": 35095
+    },
+    {
+      "variant": "diverse_raw",
+      "quantile": 0.998,
+      "threshold": 0.6177855536656613,
+      "calibration": {
+        "trips": 60,
+        "flagged": 0,
+        "localized": 0
+      },
+      "development": {
+        "trips": 200,
+        "flagged": 2,
+        "localized": 1
+      },
+      "trainFrames": 35095
+    },
+    {
+      "variant": "diverse_context",
+      "quantile": 0.95,
+      "threshold": 0.5173981249205871,
+      "calibration": {
+        "trips": 60,
+        "flagged": 9,
+        "localized": 0
+      },
+      "development": {
+        "trips": 200,
+        "flagged": 173,
+        "localized": 156
+      },
+      "trainFrames": 34318
+    },
+    {
+      "variant": "diverse_context",
+      "quantile": 0.97,
+      "threshold": 0.534897072698404,
+      "calibration": {
+        "trips": 60,
+        "flagged": 8,
+        "localized": 0
+      },
+      "development": {
+        "trips": 200,
+        "flagged": 159,
+        "localized": 146
+      },
+      "trainFrames": 34318
+    },
+    {
+      "variant": "diverse_context",
+      "quantile": 0.98,
+      "threshold": 0.547098469662243,
+      "calibration": {
+        "trips": 60,
+        "flagged": 5,
+        "localized": 0
+      },
+      "development": {
+        "trips": 200,
+        "flagged": 146,
+        "localized": 134
+      },
+      "trainFrames": 34318
+    },
+    {
+      "variant": "diverse_context",
+      "quantile": 0.99,
+      "threshold": 0.5669049773803515,
+      "calibration": {
+        "trips": 60,
+        "flagged": 1,
+        "localized": 0
+      },
+      "development": {
+        "trips": 200,
+        "flagged": 124,
+        "localized": 115
+      },
+      "trainFrames": 34318
+    },
+    {
+      "variant": "diverse_context",
+      "quantile": 0.995,
+      "threshold": 0.5893989974166943,
+      "calibration": {
+        "trips": 60,
+        "flagged": 1,
+        "localized": 0
+      },
+      "development": {
+        "trips": 200,
+        "flagged": 98,
+        "localized": 94
+      },
+      "trainFrames": 34318
+    },
+    {
+      "variant": "diverse_context",
+      "quantile": 0.998,
+      "threshold": 0.6058090376654625,
+      "calibration": {
+        "trips": 60,
+        "flagged": 1,
+        "localized": 0
+      },
+      "development": {
+        "trips": 200,
+        "flagged": 76,
+        "localized": 76
+      },
+      "trainFrames": 34318
+    }
+  ],
+  "selected": {
+    "variant": "diverse_context",
+    "quantile": 0.98,
+    "threshold": 0.547098469662243,
+    "calibration": {
+      "trips": 60,
+      "flagged": 5,
+      "localized": 0
+    },
+    "development": {
+      "trips": 200,
+      "flagged": 146,
+      "localized": 134
+    },
+    "trainFrames": 34318
+  }
+}

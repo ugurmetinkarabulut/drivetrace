@@ -1,24 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark"><meta name="description" content="Offline synthetic vehicle telemetry analysis and research dashboard">
-<title>DriveTrace | Telemetry Lab</title><link rel="stylesheet" href="assets/dashboard.css"></head>
+<title>DriveTrace | Telemetry Lab</title><link rel="stylesheet" href="assets/dashboard.css"><link rel="stylesheet" href="assets/dashboard_v23.css"></head>
 <body>
 <header class="topbar">
   <div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="11" fill="#142d34" stroke="#37cbb8"/><path d="M8 26h7l5-14 5 18 5-8h5" fill="none" stroke="#61e5d2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>DriveTrace</strong><small>TELEMETRY LAB</small></div></div>
-  <nav aria-label="Main navigation"><button id="tab-live" class="nav-item active" type="button" aria-pressed="true">Workspace</button><button id="tab-bench" class="nav-item" type="button" aria-pressed="false">Model evaluation</button><a class="nav-item" href="demo.html">V1 replay</a></nav>
-  <div class="status"><i></i><span>Offline mode</span><b>v2.2.0</b></div>
+  <nav aria-label="Main navigation"><button id="tab-live" class="nav-item active" type="button" aria-pressed="true">Workspace</button><button id="tab-bench" class="nav-item" type="button" aria-pressed="false">Model evaluation</button><a class="nav-item" href="index_v22.html">V2.2 archive</a><a class="nav-item" href="demo.html">V1</a></nav>
+  <div class="status"><i></i><span>Offline mode</span><b>v2.3.0</b></div>
 </header>
 <main>
 <div id="workspace">
-  <div class="heading"><div><h1>Telemetry workspace</h1><p>Replay a drive, inspect signals, and compare rule-based and learned anomalies.</p></div><div class="actions"><button id="import" class="outline" type="button">↑ Import CSV</button><button id="pdf" class="primary" type="button">↓ Export PDF</button><input id="file" type="file" accept=".csv,text/csv" hidden></div></div>
+  <div class="heading"><div><h1>Telemetry workspace</h1><p>Inspect recorded signals, understand each observation and compare model thresholds.</p></div><div class="actions"><button id="import" class="outline" type="button">↑ Import CSV</button><button id="pdf" class="primary" type="button">↓ Export PDF</button><input id="file" type="file" accept=".csv,text/csv" hidden></div></div>
   <div class="notice"><span class="notice-icon">ⓘ</span><span><strong>Research prototype.</strong> Built-in logs are synthetic. Imported data stays inside your browser. No live vehicle connection or diagnostic/safety advice.</span></div>
   <div id="error" role="alert" hidden></div>
   <section class="panel session">
     <div class="section-label"><span class="dot green"></span> Replay session <span class="muted separator">/</span> <span id="source">Synthetic sample</span></div>
-    <div class="session-main"><div class="log-field"><label for="log">Drive log</label><select id="log" aria-label="Drive log"></select></div><div class="session-actions"><button id="save" class="outline" type="button">＋ Save locally</button><button id="remove" class="quiet" type="button" hidden>Remove saved copy</button></div>
+    <div class="session-main"><div class="log-field"><label for="log">Drive log</label><select id="log" aria-label="Drive log"></select></div><div class="policy-field"><label for="policy">ML research policy</label><select id="policy"><option value="cautious">Cautious</option><option value="sensitive">Sensitive</option></select></div><div class="session-actions"><button id="save" class="outline" type="button">＋ Save locally</button><button id="remove" class="quiet" type="button" hidden>Remove saved copy</button></div>
     <div class="session-clock"><small>ELAPSED</small><strong id="time">00:00.0</strong><small id="duration">/ 00:00.0</small></div></div>
     <div class="transport"><button id="play" class="play" type="button" aria-label="Play replay"></button><button id="reset" class="reset" type="button" aria-label="Reset replay">↺</button><label for="seek" class="sr-only">Replay timeline</label><input type="range" id="seek" min="0" max="0" step="1" value="0"><label for="rate" class="sr-only">Replay speed</label><select id="rate"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></div>
-    <p id="save-status" aria-live="polite" class="muted session-foot">Saved sessions use local browser storage only. Long recording gaps are compressed during replay.</p>
+    <p id="policy-status" class="policy-note"></p><p id="save-status" aria-live="polite" class="muted session-foot">Saved sessions use local browser storage only. Long recording gaps are compressed during replay.</p>
   </section>
   <section class="instrument-row" aria-label="Current readings">
     <article class="panel instrument"><div class="instrument-top"><span>VEHICLE SPEED</span><span class="metric-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0M12 16l4-5M4 16h3m10 0h3" /></svg></span></div><div><strong id="speed">—</strong> <span>km/h</span></div><div class="gauge"><i id="speed-bar" style="--gauge:#59cfef"></i></div><small id="accel">—</small></article>
@@ -27,17 +27,23 @@
     <article class="panel instrument"><div class="instrument-top"><span>MODEL SCORE</span><span class="metric-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18" /><circle cx="12" cy="12" r="3" /></svg></span></div><div><strong id="score">—</strong> <span>/ 1</span></div><div class="gauge"><i id="score-bar" style="--gauge:#5bdbc3"></i></div><small id="score-label">Isolation Forest, not probability</small></article>
   </section>
   <div class="work-grid">
+    <div class="chart-stack">
     <section class="panel charts"><div class="panel-head"><div><h2>Signal history</h2><p>Recorded timeline • current playback marker</p></div><div class="chart-legend"><span class="dot cyan"></span> Signal <span class="cursor-mark"></span> Cursor <span class="dot orange"></span> Event</div></div>
       <div id="chart-speed" class="chart"></div><div id="chart-rpm" class="chart"></div><div id="chart-coolant" class="chart"></div><div id="chart-score" class="chart"></div>
     </section>
+      <section class="panel trip"><div class="panel-head"><div><h2>Trip summary</h2><p>Whole recorded session</p></div><span class="muted">LOG</span></div>
+        <dl id="trip-summary"></dl>
+        <p class="foot-note">Distance integrates valid speed readings only; intervals over 2 seconds are excluded. Imported logs are not independently verified.</p>
+      </section>
+    </div>
     <div class="side">
       <section class="panel events"><div class="panel-head"><div><h2>Detected events</h2><p>Rule, data-quality and ML observations</p></div><span class="badge" id="event-count">0</span></div>
         <div class="filter-row"><label for="event-filter" class="sr-only">Event type</label><select id="event-filter"><option value="all">All types</option><option value="rules">Rule-based</option><option value="model">Learned model</option><option value="quality">Data quality</option></select><label class="toggle"><input type="checkbox" id="all-events"> Entire log</label></div>
         <div id="events-list" aria-live="polite"></div>
       </section>
-      <section class="panel trip"><div class="panel-head"><div><h2>Trip summary</h2><p>Whole recorded session</p></div><span class="muted">LOG</span></div>
-        <dl id="trip-summary"></dl>
-        <p class="foot-note">Distance integrates valid speed readings only; intervals over 2 seconds are excluded. Imported logs are not independently verified.</p>
+      <section class="panel evidence"><div class="panel-head"><div><h2>Evidence inspector</h2><p>Why this observation was emitted</p></div><span class="badge" id="evidence-time">—</span></div>
+      <div id="inspector" aria-live="polite"></div>
+      <div class="reference-comparison"><span>V2.2 score at cursor</span><strong id="baseline-score">—</strong><small id="baseline-threshold">Independent model scale</small></div>
       </section>
     </div>
   </div>
@@ -46,10 +52,13 @@
   <div class="heading"><div><h1>Model evaluation</h1><p>Compare independently tested synthetic trips. This is research evidence, not real-world accuracy.</p></div><button id="back" class="outline">← Workspace</button></div>
   <div class="notice"><span>ⓘ</span><span>Normal-only training with separate normal calibration and disjoint final trip seeds. A model score measures unusualness, not the probability of vehicle failure.</span></div>
   <section id="eval-overview" class="instrument-row"></section>
-  <section class="panel benchmark"><div class="panel-head"><div><h2>Evidence from 180 held-out trips</h2><p>Detection inside each injected episode; normal values are false-alarm trips.</p></div></div><div id="benchmark-body"></div></section>
-  <section class="panel methodology"><h2>How the model works</h2><p id="method"></p><p>Seven features: speed, rpm, coolant temperature, acceleration, RPM change, temperature change and RPM divided by speed + 25. An Isolation Forest learns what is common in normal-only synthetic telemetry. Three consecutive high scores produce one learned event. Invalid sensor values and missing intervals are excluded from model scoring; a separate data-quality rule handles them.</p><p>Training and testing use the same fictional simulator family with different seeds. Neither real-vehicle performance nor safety suitability has been established.</p><a href="reports/benchmark.json" download>Download benchmark JSON ↓</a></section>
+  <section class="panel benchmark"><div class="panel-head"><div><h2>Independent stress test · 504 trips</h2><p>Detection inside each injected episode; normal values are non-gap alert trips. V2.3 sensitive threshold.</p></div></div><div id="benchmark-body"></div></section>
+  <section class="panel benchmark"><div class="panel-head"><div><h2>Confirmation · 336 fresh trips</h2><p>Stricter threshold chosen on development only, tested on new seed groups.</p></div></div><div id="confirm-body"></div></section>
+  <section class="panel benchmark"><div class="panel-head"><div><h2>Original 2.2 regression · 180 trips</h2><p>Check prior synthetic scenarios while broadening coverage.</p></div></div><div id="legacy-body"></div></section>
+  <section class="panel benchmark"><div class="panel-head"><div><h2>Stress normal alarms by profile</h2><p>Benign missing intervals remain data-quality notices, not anomaly false alarms.</p></div></div><div id="profile-body"></div></section>
+  <section class="panel methodology"><h2>How the model works</h2><p id="method"></p><p>Seven base signals plus four causal context features: RPM ratio and coolant deviation from recent history, recent RPM volatility and recent temperature rate. No future samples enter a score. Missing and implausible readings reset the context.</p><p>Single-feature median replacement probes show model sensitivity to a measured feature, not independent physical causes. Training uses diverse fictional development profiles, while the stress family uses separately authored trajectories and disjoint seeds. These tests do not establish real-road accuracy; normal false alarms remain substantial.</p><div class="method-links"><a href="reports/stress_benchmark_v23.json" download>Stress metrics ↓</a> <a href="reports/confirmation_v23.json" download>Confirmation metrics ↓</a> <a href="reports/selection_v23.json" download>Validation selection ↓</a></div></section>
 </div>
 </main>
-<footer>DriveTrace 2.2 · Uğur Metin Karabulut · Experimental offline telemetry analysis <span>Not a vehicle diagnostic system.</span></footer>
-<script src="assets/engine.js"></script><script src="assets/samples.js"></script><script src="assets/model.js"></script><script src="assets/benchmark.js"></script><script src="assets/report.js"></script><script src="assets/dashboard.js"></script>
+<footer>DriveTrace 2.3 · Uğur Metin Karabulut · Experimental offline telemetry analysis <span>Not a vehicle diagnostic system.</span></footer>
+<script src="assets/engine.js"></script><script src="assets/samples.js"></script><script src="assets/model.js"></script><script src="assets/samples_v23.js"></script><script src="assets/model_v23.js"></script><script src="assets/benchmark_v23.js"></script><script src="assets/policy_v23.js"></script><script src="assets/confirmation_v23.js"></script><script src="assets/engine_v23.js"></script><script src="assets/report_v23.js"></script><script src="assets/dashboard_v23.js"></script>
 </body></html>

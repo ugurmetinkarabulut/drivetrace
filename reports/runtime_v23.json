@@ -1,0 +1,35 @@
+{
+  "machine": {
+    "arch": "x64",
+    "node": "v24.24.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "note": "Local CPU, full analysis including event evidence; repeated synthetic log for length stress; not browser/real vehicle/ARM benchmark",
+  "v22Typical": {
+    "rows": 140,
+    "repeats": 15,
+    "warmMedianMs": 7.615800000000036,
+    "minMs": 0.8259050000000343,
+    "maxMs": 53.86196799999999,
+    "events": 5,
+    "rssMB": 64.70703125
+  },
+  "v23Typical": {
+    "rows": 140,
+    "repeats": 15,
+    "warmMedianMs": 11.333469000000036,
+    "minMs": 2.372188999999935,
+    "maxMs": 40.094059000000016,
+    "events": 4,
+    "rssMB": 66.20703125
+  },
+  "v23MaxRows": {
+    "rows": 20000,
+    "repeats": 3,
+    "warmMedianMs": 682.1852589999999,
+    "minMs": 641.0953470000004,
+    "maxMs": 991.2595979999996,
+    "events": 714,
+    "rssMB": 244.66015625
+  }
+}
