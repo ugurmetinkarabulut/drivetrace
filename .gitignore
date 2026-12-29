@@ -2,3 +2,8 @@ __pycache__/
 *.py[cod]
 .venv/
 .DS_Store
+
+# Reproducible intermediate dataset and local QA exports
+reports/test_fixture.json
+qa-output/
+*.zip

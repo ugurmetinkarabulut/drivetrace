@@ -1,0 +1,212 @@
+{
+  "version": "2.2.0",
+  "data": "synthetic, disjoint trip seeds; not real vehicle validation",
+  "scoringParity": {
+    "compared": 21024,
+    "maxAbsoluteError": 1.1102230246251565e-16
+  },
+  "training": {
+    "trips": 120,
+    "frames": 14280,
+    "seedStart": 10000,
+    "calibrationTrips": 36,
+    "calibrationFrames": 4284,
+    "calibrationSeedStart": 20000,
+    "quantile": 0.99,
+    "calibrationFalseAlarmTrips": 2
+  },
+  "threshold": 0.5861230831679582,
+  "groups": {
+    "normal": {
+      "rules": {
+        "trips": 30,
+        "flagged": 0,
+        "localized": 0,
+        "offEpisodeEvents": 0,
+        "totalEvents": 0,
+        "medianDelaySeconds": null
+      },
+      "ml": {
+        "trips": 30,
+        "flagged": 0,
+        "localized": 0,
+        "offEpisodeEvents": 0,
+        "totalEvents": 0,
+        "medianDelaySeconds": null
+      },
+      "combined": {
+        "trips": 30,
+        "flagged": 0,
+        "localized": 0,
+        "offEpisodeEvents": 0,
+        "totalEvents": 0,
+        "medianDelaySeconds": null
+      }
+    },
+    "braking": {
+      "rules": {
+        "trips": 30,
+        "flagged": 30,
+        "localized": 30,
+        "offEpisodeEvents": 0,
+        "totalEvents": 34,
+        "medianDelaySeconds": 0
+      },
+      "ml": {
+        "trips": 30,
+        "flagged": 2,
+        "localized": 0,
+        "offEpisodeEvents": 2,
+        "totalEvents": 2,
+        "medianDelaySeconds": null
+      },
+      "combined": {
+        "trips": 30,
+        "flagged": 30,
+        "localized": 30,
+        "offEpisodeEvents": 2,
+        "totalEvents": 36,
+        "medianDelaySeconds": 0
+      }
+    },
+    "rpm_oscillation": {
+      "rules": {
+        "trips": 30,
+        "flagged": 30,
+        "localized": 30,
+        "offEpisodeEvents": 0,
+        "totalEvents": 30,
+        "medianDelaySeconds": 2
+      },
+      "ml": {
+        "trips": 30,
+        "flagged": 26,
+        "localized": 26,
+        "offEpisodeEvents": 2,
+        "totalEvents": 32,
+        "medianDelaySeconds": 3.5
+      },
+      "combined": {
+        "trips": 30,
+        "flagged": 30,
+        "localized": 30,
+        "offEpisodeEvents": 2,
+        "totalEvents": 62,
+        "medianDelaySeconds": 2
+      }
+    },
+    "thermal": {
+      "rules": {
+        "trips": 30,
+        "flagged": 30,
+        "localized": 30,
+        "offEpisodeEvents": 0,
+        "totalEvents": 62,
+        "medianDelaySeconds": 4
+      },
+      "ml": {
+        "trips": 30,
+        "flagged": 11,
+        "localized": 10,
+        "offEpisodeEvents": 2,
+        "totalEvents": 14,
+        "medianDelaySeconds": 9
+      },
+      "combined": {
+        "trips": 30,
+        "flagged": 30,
+        "localized": 30,
+        "offEpisodeEvents": 2,
+        "totalEvents": 76,
+        "medianDelaySeconds": 4
+      }
+    },
+    "sensor": {
+      "rules": {
+        "trips": 30,
+        "flagged": 30,
+        "localized": 30,
+        "offEpisodeEvents": 0,
+        "totalEvents": 30,
+        "medianDelaySeconds": 0
+      },
+      "ml": {
+        "trips": 30,
+        "flagged": 2,
+        "localized": 0,
+        "offEpisodeEvents": 2,
+        "totalEvents": 2,
+        "medianDelaySeconds": null
+      },
+      "combined": {
+        "trips": 30,
+        "flagged": 30,
+        "localized": 30,
+        "offEpisodeEvents": 2,
+        "totalEvents": 32,
+        "medianDelaySeconds": 0
+      }
+    },
+    "subtle": {
+      "rules": {
+        "trips": 30,
+        "flagged": 0,
+        "localized": 0,
+        "offEpisodeEvents": 0,
+        "totalEvents": 0,
+        "medianDelaySeconds": null
+      },
+      "ml": {
+        "trips": 30,
+        "flagged": 29,
+        "localized": 28,
+        "offEpisodeEvents": 4,
+        "totalEvents": 71,
+        "medianDelaySeconds": 4
+      },
+      "combined": {
+        "trips": 30,
+        "flagged": 29,
+        "localized": 28,
+        "offEpisodeEvents": 4,
+        "totalEvents": 71,
+        "medianDelaySeconds": 4
+      }
+    }
+  },
+  "aggregate": {
+    "rules": {
+      "tp": 120,
+      "fp": 0,
+      "tn": 30,
+      "fn": 30,
+      "tripPrecision": 1,
+      "tripRecall": 0.8,
+      "episodeRecall": 0.8,
+      "localized": 120,
+      "normalFalseAlarmRate": 0
+    },
+    "ml": {
+      "tp": 70,
+      "fp": 0,
+      "tn": 30,
+      "fn": 80,
+      "tripPrecision": 1,
+      "tripRecall": 0.4666666666666667,
+      "episodeRecall": 0.4266666666666667,
+      "localized": 64,
+      "normalFalseAlarmRate": 0
+    },
+    "combined": {
+      "tp": 149,
+      "fp": 0,
+      "tn": 30,
+      "fn": 1,
+      "tripPrecision": 1,
+      "tripRecall": 0.9933333333333333,
+      "episodeRecall": 0.9866666666666667,
+      "localized": 148,
+      "normalFalseAlarmRate": 0
+    }
+  }
+}
